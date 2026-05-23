@@ -1,0 +1,183 @@
+/* ── BillingForm ─────────────────────────────────────────── */
+/* Figma: left panel takes ~780px of 1118px card */
+.bf {
+  flex: 1;
+  min-width: 0;
+  padding: 40px 40px 32px 40px;
+}
+
+/* "Review your details" — large heading */
+.bf__title {
+  font-size: 24px;
+  font-weight: 700;
+  color: #1A1A1A;
+  letter-spacing: -0.3px;
+  line-height: 1.3;
+  margin-bottom: 28px;
+}
+
+/* "Billing Information" — section label */
+.bf__subtitle {
+  font-size: 14px;
+  font-weight: 600;
+  color: #374151;
+  line-height: 1.4;
+  margin-bottom: 20px;
+}
+
+/* Two-column grid — Figma shows 2 equal cols with ~16px gap */
+.bf__row {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 16px;
+  margin-bottom: 16px;
+}
+
+.bf__group {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+/* Field label */
+.bf__label {
+  font-size: 12px;
+  font-weight: 500;
+  color: #374151;
+  line-height: 1.4;
+  font-family: 'Inter', sans-serif;
+}
+
+.bf__optional {
+  font-weight: 400;
+  color: #9CA3AF;
+}
+
+/* Input — Figma shows ~36-38px height, 1px #E5E7EB border, 6px radius */
+.bf__input {
+  width: 100%;
+  height: 36px;
+  padding: 0 12px;
+  font-size: 13px;
+  font-family: 'Inter', sans-serif;
+  color: #374151;
+  background: #FFFFFF;
+  border: 1px solid #E5E7EB;
+  border-radius: 6px;
+  outline: none;
+  transition: border-color 0.15s, box-shadow 0.15s;
+}
+.bf__input::placeholder { color: #9CA3AF; font-size: 13px; }
+.bf__input:focus {
+  border-color: #2563EB;
+  box-shadow: 0 0 0 3px rgba(37,99,235,0.1);
+}
+.bf__input--error { border-color: #EF4444; }
+.bf__input--error:focus { box-shadow: 0 0 0 3px rgba(239,68,68,0.1); }
+.bf__input--readonly {
+  background: #F9FAFB;
+  color: #9CA3AF;
+  cursor: not-allowed;
+}
+
+/* Select — custom chevron, appearance none */
+.bf__select-wrap {
+  position: relative;
+}
+.bf__select {
+  width: 100%;
+  height: 36px;
+  padding: 0 32px 0 12px;
+  font-size: 13px;
+  font-family: 'Inter', sans-serif;
+  color: #374151;
+  background: #FFFFFF;
+  border: 1px solid #E5E7EB;
+  border-radius: 6px;
+  outline: none;
+  appearance: none;
+  -webkit-appearance: none;
+  cursor: pointer;
+  transition: border-color 0.15s, box-shadow 0.15s;
+}
+.bf__select:focus {
+  border-color: #2563EB;
+  box-shadow: 0 0 0 3px rgba(37,99,235,0.1);
+}
+.bf__select-wrap--error .bf__select { border-color: #EF4444; }
+.bf__select-wrap--disabled .bf__select {
+  background: #F9FAFB;
+  color: #9CA3AF;
+  cursor: not-allowed;
+}
+.bf__chevron {
+  position: absolute;
+  right: 10px;
+  top: 50%;
+  transform: translateY(-50%);
+  pointer-events: none;
+}
+
+.bf__error {
+  font-size: 11px;
+  color: #EF4444;
+  font-family: 'Inter', sans-serif;
+  line-height: 1.3;
+}
+
+/* Actions — Cancel + Save Details */
+.bf__actions {
+  display: flex;
+  justify-content: flex-end;
+  align-items: center;
+  gap: 12px;
+  margin-top: 32px;
+  padding-top: 24px;
+  border-top: 1px solid #F3F4F6;
+}
+
+/* Cancel button — white bg, gray border */
+.bf__btn {
+  height: 38px;
+  padding: 0 24px;
+  border-radius: 8px;
+  font-size: 14px;
+  font-weight: 500;
+  font-family: 'Inter', sans-serif;
+  cursor: pointer;
+  transition: background 0.15s, border-color 0.15s;
+  white-space: nowrap;
+}
+
+.bf__btn--cancel {
+  background: #FFFFFF;
+  border: 1px solid #D1D5DB;
+  color: #374151;
+}
+.bf__btn--cancel:hover { background: #F9FAFB; border-color: #9CA3AF; }
+
+/* Save Details — blue fill */
+.bf__btn--save {
+  background: #2563EB;
+  border: 1px solid #2563EB;
+  color: #FFFFFF;
+  font-weight: 600;
+}
+.bf__btn--save:hover { background: #1D4ED8; border-color: #1D4ED8; }
+
+/* ── Responsive ──────────────────────────────────────────── */
+@media (max-width: 900px) {
+  .bf { padding: 28px 28px 24px; }
+}
+
+@media (max-width: 600px) {
+  .bf { padding: 20px 16px; }
+  .bf__row { grid-template-columns: 1fr; gap: 12px; margin-bottom: 12px; }
+  .bf__title { font-size: 20px; margin-bottom: 20px; }
+}
+
+@media (max-width: 400px) {
+  .bf { padding: 16px 12px; }
+  .bf__actions { flex-direction: column-reverse; gap: 8px; }
+  .bf__btn { width: 100%; justify-content: center; }
+}

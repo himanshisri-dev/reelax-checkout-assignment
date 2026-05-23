@@ -1,0 +1,136 @@
+/* ── CouponSection ───────────────────────────────────────── */
+.cs {
+  border: 1px solid #E5E7EB;
+  border-radius: 8px;
+  overflow: hidden;
+  background: #FFFFFF;
+}
+
+/* Header toggle */
+.cs__header {
+  width: 100%;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 11px 14px;
+  background: #FFFFFF;
+  border: none;
+  cursor: pointer;
+  text-align: left;
+  transition: background 0.1s;
+}
+.cs__header:hover { background: #FAFAFA; }
+
+.cs__tag-icon { flex-shrink: 0; }
+
+.cs__header-label {
+  flex: 1;
+  font-size: 13px;
+  font-weight: 600;
+  font-family: 'Inter', sans-serif;
+  color: #374151;
+}
+
+.cs__chevron {
+  transition: transform 0.2s;
+  flex-shrink: 0;
+}
+.cs__chevron--open { transform: rotate(180deg); }
+
+/* Body */
+.cs__body {
+  border-top: 1px solid #F3F4F6;
+}
+
+/* Input row */
+.cs__input-row {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 10px 14px;
+}
+
+.cs__input {
+  flex: 1;
+  height: 34px;
+  padding: 0 10px;
+  font-size: 12px;
+  font-family: 'Inter', sans-serif;
+  color: #374151;
+  background: #FFFFFF;
+  border: 1px solid #E5E7EB;
+  border-radius: 6px;
+  outline: none;
+  transition: border-color 0.15s;
+  min-width: 0;
+}
+.cs__input::placeholder { color: #9CA3AF; }
+.cs__input:focus { border-color: #2563EB; }
+.cs__input--error { border-color: #EF4444; }
+
+.cs__apply-btn {
+  height: 34px;
+  padding: 0 12px;
+  background: none;
+  border: none;
+  font-size: 13px;
+  font-weight: 600;
+  font-family: 'Inter', sans-serif;
+  color: #2563EB;
+  cursor: pointer;
+  white-space: nowrap;
+  transition: color 0.15s;
+  flex-shrink: 0;
+}
+.cs__apply-btn:hover { color: #1D4ED8; }
+
+.cs__input-error {
+  font-size: 11px;
+  color: #EF4444;
+  padding: 0 14px 8px;
+  margin-top: -4px;
+}
+
+/* Coupon list */
+.cs__list { border-top: 1px solid #F3F4F6; }
+
+.cs__item {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 11px 14px;
+  cursor: pointer;
+  transition: background 0.1s;
+  border-bottom: 1px solid #F3F4F6;
+}
+.cs__item:last-child { border-bottom: none; }
+.cs__item:hover { background: #F9FAFB; }
+.cs__item--selected { background: #EFF6FF; }
+
+.cs__item-info {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+
+.cs__item-code {
+  font-size: 12px;
+  font-weight: 700;
+  color: #111827;
+  font-family: 'Inter', sans-serif;
+}
+
+.cs__item-desc {
+  font-size: 11px;
+  color: #6B7280;
+  font-family: 'Inter', sans-serif;
+}
+
+.cs__radio {
+  width: 15px;
+  height: 15px;
+  accent-color: #2563EB;
+  cursor: pointer;
+  flex-shrink: 0;
+  margin-left: 8px;
+}
